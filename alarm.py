@@ -40,14 +40,14 @@ def alerts(s, now, last):
     was = lambda k: last.get(k, False)
     msgs = []
     if now["buff_active"] and not was("buff_active") and NOTIFY_BUFF_ON:
-        msgs.append(f"🎄 Global +25% Drop is **ON** ({int(s['buff_remaining_sec']) // 60} min left)")
+        msgs.append(f"## Global +25% Drop is ON ({int(s['buff_remaining_sec']) // 60} min left)")
     if not now["buff_active"] and was("buff_active") and NOTIFY_BUFF_OFF:
-        msgs.append("Global +25% Drop is **OFF**")
+        msgs.append("## Global +25% Drop is OFF")
     if now["boss_soon"] and not was("boss_soon") and NOTIFY_BOSS_SOON:
         cd = int(s["wb_cd_remaining_sec"])
-        msgs.append(f"⚠️ World Boss spawns in **{cd // 60}m {cd % 60}s**")
+        msgs.append(f"## World Boss spawns in {cd // 60}m {cd % 60}s")
     if now["wb_open"] and not was("wb_open") and NOTIFY_BOSS_OPEN:
-        msgs.append("💀 World Boss is **OPEN**")
+        msgs.append("## World Boss is OPEN")
     return msgs
 
 
